@@ -23,7 +23,6 @@ local Schema = {
 
     statusX = num(D.statusX, 1, 99),   statusY = num(D.statusY, 1, 99),
     vehicleX = num(D.vehicleX, 1, 99), vehicleY = num(D.vehicleY, 1, 99),
-    locationX = num(D.locationX, 1, 99), locationY = num(D.locationY, 1, 99),
 
     showHealth = bool(D.showHealth), showArmor = bool(D.showArmor),
     showHunger = bool(D.showHunger), showThirst = bool(D.showThirst),
@@ -31,7 +30,7 @@ local Schema = {
     showStamina = bool(D.showStamina), showVoice = bool(D.showVoice),
 
     showLocation = bool(D.showLocation), showCompass = bool(D.showCompass),
-    showStreet = bool(D.showStreet),
+    showStreet = bool(D.showStreet), minimapBorder = bool(D.minimapBorder),
 
     showVehicle = bool(D.showVehicle), showFuel = bool(D.showFuel),
     showEngine = bool(D.showEngine), showSeatbelt = bool(D.showSeatbelt),

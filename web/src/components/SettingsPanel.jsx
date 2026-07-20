@@ -191,6 +191,9 @@ export default function SettingsPanel({
                     <Row label={t('general.street')}>
                       <Toggle checked={config.showStreet} onChange={(v) => set({ showStreet: v })} />
                     </Row>
+                    <Row label={t('general.minimap')} hint={t('general.minimap_hint')}>
+                      <Toggle checked={config.minimapBorder} onChange={(v) => set({ minimapBorder: v })} />
+                    </Row>
                   </Card>
                 </>
               )}
@@ -406,12 +409,6 @@ export default function SettingsPanel({
                     </Row>
                     <Row label={t('position.vehicle_v')}>
                       <Slider value={config.vehicleY} min={1} max={99} step={0.5} onChange={(v) => set({ vehicleY: v })} onDragStart={startPeek} format={(v) => `${Math.round(v)}%`} />
-                    </Row>
-                    <Row label={t('position.location_h')}>
-                      <Slider value={config.locationX} min={1} max={99} step={0.5} onChange={(v) => set({ locationX: v })} onDragStart={startPeek} format={(v) => `${Math.round(v)}%`} />
-                    </Row>
-                    <Row label={t('position.location_v')}>
-                      <Slider value={config.locationY} min={1} max={99} step={0.5} onChange={(v) => set({ locationY: v })} onDragStart={startPeek} format={(v) => `${Math.round(v)}%`} />
                     </Row>
                   </Card>
                   <Card>

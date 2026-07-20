@@ -34,17 +34,18 @@ Config.DefaultSettings = {
     hudOpacity = 0.95,
     rounded = 14,
 
-    -- clusters, % of screen (center anchored)
+    -- clusters, % of screen (center anchored). The location bar docks itself
+    -- above the minimap, so it has no free position.
     statusX = 18.0,  statusY = 93.0,
     vehicleX = 86.0, vehicleY = 88.0,
-    locationX = 50.0, locationY = 5.5,
 
     -- status rings
     showHealth = true, showArmor = true, showHunger = true, showThirst = true,
     showStress = true, showOxygen = true, showStamina = true, showVoice = true,
 
-    -- location cluster
+    -- location cluster (docked above the minimap)
     showLocation = true, showCompass = true, showStreet = true,
+    minimapBorder = true,
 
     -- vehicle cluster
     showVehicle = true, showFuel = true, showEngine = true, showSeatbelt = true,

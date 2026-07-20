@@ -10,11 +10,19 @@ Mantine dark-gray settings panel, and flat dark overlay cards (#1a1b1e surface,
   diving), stamina (while drained) and voice (switches to its own "talking"
   color while transmitting, ring shows the pma-voice proximity step). Rings
   without data hide automatically.
-- **Vehicle HUD with per-class layouts**
-  - *Cars*: speed, gear, RPM bar, fuel, engine health, pulsing seatbelt warning
+- **Minimap integration** — black frame drawn around the game minimap
+  (toggleable), with the compass/location bar docked directly above it at any
+  resolution or safezone setting.
+- **Vehicle HUD with per-class layouts** — glassy speedometer card (240° speed
+  arc + inner RPM arc, gear in the dial) plus per-class stats:
+  - *Cars*: fuel, engine health, pulsing seatbelt warning
   - *Boats*: knots (or MPH/KM/H), water depth under keel, anchor state, heading
   - *Helicopters*: altitude ASL & AGL, heading, main-rotor health
   - *Planes*: altitude ASL & AGL, heading, landing-gear state
+- **Vehicle control panel** (`/vehcontrol`, default key **K**) — engine on/off
+  (driver only), all six doors, windows, and seat switching with live
+  occupancy. The game's automatic passenger→driver seat shuffle is blocked, so
+  the panel is the only way to change seats.
 - **Custom crosshair builder** — cross / dot / circle / T-shape, arm length,
   thickness, center gap, dot, outer circle, outline, color and opacity, shown
   always or only while aiming. Live preview while the tab is open. Rendered
@@ -26,10 +34,15 @@ Mantine dark-gray settings panel, and flat dark overlay cards (#1a1b1e surface,
   colors, including a dedicated "talking" color for the mic ring.
 - **Per-player settings** — every toggle, unit, color, crosshair parameter and
   cluster position is saved **server-side per license** and restored on join.
-- **Drag mode** — drag all three HUD clusters anywhere on screen, or fine-tune
-  with percentage sliders (resolution independent).
+- **Drag mode** — drag the status and vehicle clusters anywhere on screen, or
+  fine-tune with percentage sliders (resolution independent); the location bar
+  stays docked to the minimap.
 
-Open the menu with `/hud` (default key **F7**, rebindable in GTA keybinds).
+Open the menu with `/hud` (default key **F7**) and the vehicle panel with
+`/vehcontrol` (default key **K**). Both keys are per-player rebindable in
+Settings → Key Bindings → FiveM; with ox_lib installed they register through
+`lib.addKeybind`, otherwise they fall back to `RegisterKeyMapping`. If you do
+not run ox_lib, remove the `@ox_lib/init.lua` line from `fxmanifest.lua`.
 
 ## Installation
 
@@ -56,6 +69,7 @@ exports.nexdev_hud:setSeatbelt(true) -- or TriggerEvent('nexdev_hud:client:setSe
 
 - Status loop **250 ms**, vehicle loop **150 ms** (only while in a vehicle),
   location/postal loop **1000 ms** — all intervals configurable in `config.lua`.
+  The vehicle control panel adds a 500 ms state refresh only while it is open.
 - Every NUI push is change-detected; an idle player generates **zero** messages.
 - The only per-frame thread hides the default reticle, and it runs **only**
   while the custom crosshair is enabled *and* a firearm is drawn.

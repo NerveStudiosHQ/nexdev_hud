@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_SETTINGS, mergeSettings, clampSettings } from './config.js'
 import { createT } from './locale.js'
 import { nui, isBrowser } from './nui.js'
-import { Cluster } from './components/hud/common.jsx'
+import { Cluster, MinimapBorder } from './components/hud/common.jsx'
 import StatusCluster from './components/hud/StatusCluster.jsx'
 import VehicleCluster from './components/hud/VehicleCluster.jsx'
 import LocationBar from './components/hud/LocationBar.jsx'
@@ -17,6 +17,9 @@ const EMPTY_STATUS = {
 }
 const EMPTY_VEHICLE = { inVehicle: false }
 const EMPTY_LOCATION = { street: '', zone: '', heading: 0 }
+// Fallback minimap rect (screen fractions) until the client sends the real
+// one; also what the browser preview uses.
+const DEFAULT_MINIMAP = { x: 0.0165, y: 0.768, w: 0.1405, h: 0.1762 }
 
 // Browser preview data so `npm run dev` shows the full HUD.
 const MOCK_STATUS = {
@@ -46,6 +49,7 @@ export default function App() {
   const [crosshairPreview, setCrosshairPreview] = useState(false)
   const [postalState, setPostalState] = useState('')
   const [vehControl, setVehControl] = useState(null)
+  const [minimap, setMinimap] = useState(DEFAULT_MINIMAP)
 
   const t = useMemo(() => createT(null), [])
 
@@ -93,6 +97,9 @@ export default function App() {
           break
         case 'hud:location':
           setLocation(d.data)
+          break
+        case 'hud:minimap':
+          setMinimap(d.data)
           break
         case 'hud:aiming':
           setAiming(!!d.data)
@@ -193,7 +200,6 @@ export default function App() {
       dragBaseline.current = {
         statusX: s.statusX, statusY: s.statusY,
         vehicleX: s.vehicleX, vehicleY: s.vehicleY,
-        locationX: s.locationX, locationY: s.locationY,
       }
     } else {
       setMoving(false)
@@ -273,18 +279,24 @@ export default function App() {
           </Cluster>
         )}
 
+        {/* Location bar docks above the minimap, left-aligned with it */}
         {s.showLocation && (
-          <Cluster
-            x={s.locationX}
-            y={s.locationY}
-            scale={s.scale}
-            hidden={!hudShown}
-            editMode={editMode}
-            onDragStart={startDrag('location')}
+          <div
+            className="pointer-events-none absolute"
+            style={{
+              left: `${minimap.x * 100}%`,
+              top: `calc(${minimap.y * 100}% - 10px)`,
+              transform: `translateY(-100%) scale(${s.scale})`,
+              transformOrigin: 'bottom left',
+              opacity: hudShown ? 1 : 0,
+              transition: 'opacity 400ms ease',
+            }}
           >
             <LocationBar settings={s} location={location} />
-          </Cluster>
+          </div>
         )}
+
+        {s.minimapBorder && hudShown && <MinimapBorder rect={minimap} />}
       </div>
 
       {/* Crosshair — NUI-drawn, so it costs zero game-thread time */}

@@ -21,6 +21,8 @@ export const UI_DEFAULTS = {
     compass: 'Show compass',
     street: 'Show street & zone',
     location: 'Show location bar',
+    minimap: 'Minimap border',
+    minimap_hint: 'Black frame around the game minimap',
   },
   status: {
     desc: 'Toggle each status ring. Rings with no data (no framework feeding them) hide automatically.',
@@ -90,13 +92,11 @@ export const UI_DEFAULTS = {
     cmd_hint: 'Tip: /postal <code> routes to any postal, /postal clears it.',
   },
   position: {
-    desc: 'Each cluster is placed as a percentage of the screen, so it scales with any resolution.',
+    desc: 'Clusters are placed as a percentage of the screen, so they scale with any resolution. The location bar docks itself above the minimap.',
     status_h: 'Status — horizontal',
     status_v: 'Status — vertical',
     vehicle_h: 'Vehicle — horizontal',
     vehicle_v: 'Vehicle — vertical',
-    location_h: 'Location — horizontal',
-    location_v: 'Location — vertical',
     move: 'Move on screen',
     move_hint: 'Drag each HUD cluster anywhere with your mouse',
     drag_mode: 'Drag mode',

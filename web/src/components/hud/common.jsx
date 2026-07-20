@@ -6,19 +6,43 @@
 export const flatSurface = 'rgba(26,27,30,0.95)'
 export const flatShadow = '0 8px 30px rgba(0,0,0,0.5)'
 
-/** Flat nex overlay card (SellHud style). */
-export function HudCard({ settings, className = '', style = {}, children, radius }) {
+/**
+ * Flat nex overlay card (SellHud style). `glass` swaps the solid surface for
+ * a translucent one with a hairline top highlight — CEF has no working
+ * backdrop-filter, so glass = translucency, not blur.
+ */
+export function HudCard({ settings, className = '', style = {}, children, radius, glass }) {
   return (
     <div
-      className={`relative border border-[#2c2e33] text-white shadow-[0_8px_30px_rgba(0,0,0,0.5)] ${className}`}
+      className={`relative text-white ${
+        glass
+          ? 'border border-white/[0.10] shadow-[0_8px_30px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]'
+          : 'border border-[#2c2e33] shadow-[0_8px_30px_rgba(0,0,0,0.5)]'
+      } ${className}`}
       style={{
         borderRadius: `${radius ?? settings.rounded}px`,
-        background: flatSurface,
+        background: glass ? 'rgba(16,17,20,0.45)' : flatSurface,
         ...style,
       }}
     >
       {children}
     </div>
+  )
+}
+
+/** Black frame drawn around the game minimap. `rect` is screen fractions. */
+export function MinimapBorder({ rect }) {
+  if (!rect) return null
+  return (
+    <div
+      className="pointer-events-none absolute rounded-[4px] border-[3px] border-black"
+      style={{
+        left: `${rect.x * 100}%`,
+        top: `${rect.y * 100}%`,
+        width: `${rect.w * 100}%`,
+        height: `${rect.h * 100}%`,
+      }}
+    />
   )
 }
 

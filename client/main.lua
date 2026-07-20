@@ -198,6 +198,28 @@ AddEventHandler('baseevents:enteredVehicle', function()
     startVehicleThread()
 end)
 
+-- ── Minimap anchor ───────────────────────────────────────────────────────────
+-- Screen-fraction rect of the radar, derived from resolution + safezone (the
+-- standard formula). Recomputed in the slow loop; only pushed when it changes
+-- (resolution or safezone edits), so in practice it is sent once.
+local lastMinimap = {}
+
+local function minimapAnchor()
+    local sz = GetSafeZoneSize()
+    local aspect = GetAspectRatio(false)
+    local resX, resY = GetActiveScreenResolution()
+    local offset = (1.0 / 20.0) * ((math.abs(sz - 1.0)) * 10)
+    local w = (resX / (4 * aspect)) / resX
+    local h = (resY / 5.674) / resY
+    local round = function(n) return math.floor(n * 10000 + 0.5) / 10000 end
+    return {
+        x = round(offset),
+        y = round(1.0 - offset - h),
+        w = round(w),
+        h = round(h),
+    }
+end
+
 -- ── Slow loop ────────────────────────────────────────────────────────────────
 CreateThread(function()
     while true do
@@ -222,6 +244,7 @@ CreateThread(function()
             heading = math.floor(GetEntityHeading(ped) + 0.5) % 360,
         }
         lastLocation = pushIfChanged('hud:location', lastLocation, location)
+        lastMinimap = pushIfChanged('hud:minimap', lastMinimap, minimapAnchor())
 
         Wait(Config.SlowInterval)
     end

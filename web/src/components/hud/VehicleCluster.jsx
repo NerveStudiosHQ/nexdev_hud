@@ -1,8 +1,6 @@
 import { Icon } from '../controls.jsx'
-import { HudCard, IconTile } from './common.jsx'
+import { HudCard } from './common.jsx'
 import { SPEED, ALTITUDE, cardinal } from '../../config.js'
-
-const KIND_ICON = { car: 'car', boat: 'anchor', heli: 'heli', plane: 'plane' }
 
 // Gauge top end per unit — the arc clamps at these.
 const GAUGE_MAX = { mph: 160, kmh: 260, knots: 90 }
@@ -101,13 +99,13 @@ export default function VehicleCluster({ settings: s, vehicle: v }) {
   }
 
   return (
-    <HudCard settings={s} className="flex items-center gap-4 px-4 py-3">
+    <HudCard settings={s} glass className="flex items-center gap-4 px-4 py-3">
       {/* Speedometer gauge: outer speed arc, inner RPM arc, values centered */}
       <div className="relative flex-shrink-0" style={{ width: SIZE, height: SIZE }}>
         <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
-          <Arc r={R_SPEED} width={6} color="#2c2e33" frac={1} />
-          <Arc r={R_SPEED} width={6} color="rgba(255,255,255,0.85)" frac={speedFrac} />
-          <Arc r={R_RPM} width={3} color="#2c2e33" frac={1} />
+          <Arc r={R_SPEED} width={6} color="rgba(255,255,255,0.12)" frac={1} />
+          <Arc r={R_SPEED} width={6} color="rgba(255,255,255,0.88)" frac={speedFrac} />
+          <Arc r={R_RPM} width={3} color="rgba(255,255,255,0.10)" frac={1} />
           <Arc r={R_RPM} width={3} color="#909296" frac={v.rpm ?? 0} />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
@@ -118,30 +116,20 @@ export default function VehicleCluster({ settings: s, vehicle: v }) {
             {unit.label}
           </span>
           {kind === 'car' && (
-            <span className="mt-[5px] flex h-[19px] min-w-[19px] items-center justify-center rounded-[5px] bg-[#25262b] px-1 text-[11px] font-bold tabular-nums text-[#c1c2c5]">
+            <span className="mt-[5px] flex h-[19px] min-w-[19px] items-center justify-center rounded-[5px] bg-white/[0.08] px-1 text-[11px] font-bold tabular-nums text-[#c1c2c5]">
               {v.gear === 0 ? 'R' : v.gear ?? 1}
             </span>
           )}
         </div>
       </div>
 
-      <div className="h-[88px] w-px flex-shrink-0 bg-[#2c2e33]" />
+      <div className="h-[88px] w-px flex-shrink-0 bg-white/[0.08]" />
 
-      {/* Vehicle kind + stats */}
-      <div className="flex flex-col gap-2.5 py-0.5">
-        <IconTile settings={s} className="!h-8 !w-8">
-          <Icon
-            name={KIND_ICON[kind]}
-            className="w-4 h-4"
-            strokeWidth={1.75}
-            style={{ color: s.iconColor }}
-          />
-        </IconTile>
-        <div className={`grid gap-x-5 gap-y-2.5 ${mini.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-          {mini.map((m, i) => (
-            <MiniStat key={m.label + i} settings={s} {...m} />
-          ))}
-        </div>
+      {/* Stats */}
+      <div className={`grid gap-x-5 gap-y-3 py-0.5 ${mini.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+        {mini.map((m, i) => (
+          <MiniStat key={m.label + i} settings={s} {...m} />
+        ))}
       </div>
     </HudCard>
   )

@@ -9,12 +9,12 @@ export const DEFAULT_SETTINGS = {
 
   statusX: 18.0, statusY: 93.0,
   vehicleX: 86.0, vehicleY: 88.0,
-  locationX: 50.0, locationY: 5.5,
 
   showHealth: true, showArmor: true, showHunger: true, showThirst: true,
   showStress: true, showOxygen: true, showStamina: true, showVoice: true,
 
   showLocation: true, showCompass: true, showStreet: true,
+  minimapBorder: true,
 
   showVehicle: true, showFuel: true, showEngine: true, showSeatbelt: true,
   speedUnit: 'mph',
@@ -68,8 +68,6 @@ export function clampSettings(s) {
   out.statusY = numClamp(s.statusY, 1, 99, d.statusY)
   out.vehicleX = numClamp(s.vehicleX, 1, 99, d.vehicleX)
   out.vehicleY = numClamp(s.vehicleY, 1, 99, d.vehicleY)
-  out.locationX = numClamp(s.locationX, 1, 99, d.locationX)
-  out.locationY = numClamp(s.locationY, 1, 99, d.locationY)
   out.speedUnit = oneOf(s.speedUnit, ['mph', 'kmh'], d.speedUnit)
   out.boatSpeedUnit = oneOf(s.boatSpeedUnit, ['knots', 'mph', 'kmh'], d.boatSpeedUnit)
   out.altitudeUnit = oneOf(s.altitudeUnit, ['ft', 'm'], d.altitudeUnit)
