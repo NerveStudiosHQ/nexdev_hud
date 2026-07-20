@@ -10,6 +10,8 @@ Config.Debug = false
 Config.MenuCommand = 'hud'          -- /hud opens the settings panel
 Config.MenuKey = 'F7'               -- default key mapping (players can rebind)
 Config.PostalCommand = 'postal'     -- /postal [code] routes to a postal, no arg clears
+Config.VehicleControlCommand = 'vehcontrol' -- opens the vehicle control panel
+Config.VehicleControlKey = 'K'      -- default key mapping (players can rebind)
 
 -- Postal data file (resource-relative). Drop in the full postals.json from any
 -- nearest-postal style resource — both {code|postal, x, y} key styles work.
@@ -42,7 +44,7 @@ Config.DefaultSettings = {
     showStress = true, showOxygen = true, showStamina = true, showVoice = true,
 
     -- location cluster
-    showLocation = true, showCompass = true, showStreet = true, showTime = true,
+    showLocation = true, showCompass = true, showStreet = true,
 
     -- vehicle cluster
     showVehicle = true, showFuel = true, showEngine = true, showSeatbelt = true,

@@ -1,11 +1,8 @@
-import { Icon } from '../controls.jsx'
 import { HudCard, IconTile } from './common.jsx'
 import { cardinal } from '../../config.js'
 
-const pad = (n) => String(n ?? 0).padStart(2, '0')
-
 /**
- * Top-center location bar: compass tile + street/zone + clock.
+ * Top-center location bar: compass tile + street/zone.
  * Flat SellHud-style card — neutral tiles, no gradients.
  */
 export default function LocationBar({ settings: s, location: loc }) {
@@ -33,15 +30,6 @@ export default function LocationBar({ settings: s, location: loc }) {
               {loc.zone}
             </span>
           ) : null}
-        </div>
-      )}
-
-      {s.showTime && (
-        <div className="flex h-8 items-center gap-1.5 rounded-[6px] bg-[#25262b] px-2.5">
-          <Icon name="clock" className="h-[13px] w-[13px]" strokeWidth={1.75} style={{ color: s.iconColor }} />
-          <span className="text-[12px] font-semibold tabular-nums text-[#c1c2c5]">
-            {pad(loc.hour)}:{pad(loc.minute)}
-          </span>
         </div>
       )}
     </HudCard>

@@ -14,7 +14,7 @@ export const DEFAULT_SETTINGS = {
   showHealth: true, showArmor: true, showHunger: true, showThirst: true,
   showStress: true, showOxygen: true, showStamina: true, showVoice: true,
 
-  showLocation: true, showCompass: true, showStreet: true, showTime: true,
+  showLocation: true, showCompass: true, showStreet: true,
 
   showVehicle: true, showFuel: true, showEngine: true, showSeatbelt: true,
   speedUnit: 'mph',

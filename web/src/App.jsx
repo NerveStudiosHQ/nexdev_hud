@@ -8,6 +8,7 @@ import VehicleCluster from './components/hud/VehicleCluster.jsx'
 import LocationBar from './components/hud/LocationBar.jsx'
 import Crosshair from './components/hud/Crosshair.jsx'
 import SettingsPanel from './components/SettingsPanel.jsx'
+import VehicleControl from './components/VehicleControl.jsx'
 import DragToolbar from './components/DragToolbar.jsx'
 
 const EMPTY_STATUS = {
@@ -15,7 +16,7 @@ const EMPTY_STATUS = {
   oxygen: 100, underwater: false, stamina: 100, talking: false, voiceMode: 0,
 }
 const EMPTY_VEHICLE = { inVehicle: false }
-const EMPTY_LOCATION = { street: '', zone: '', heading: 0, hour: 12, minute: 0 }
+const EMPTY_LOCATION = { street: '', zone: '', heading: 0 }
 
 // Browser preview data so `npm run dev` shows the full HUD.
 const MOCK_STATUS = {
@@ -27,7 +28,7 @@ const MOCK_VEHICLE = {
   fuel: 64, engine: 92, seatbelt: false, heading: 224,
 }
 const MOCK_LOCATION = {
-  street: 'Vespucci Blvd', zone: 'Little Seoul', heading: 224, hour: 21, minute: 42,
+  street: 'Vespucci Blvd', zone: 'Little Seoul', heading: 224,
 }
 // Sample vehicle shown while repositioning clusters outside a vehicle.
 const DRAG_SAMPLE_VEHICLE = MOCK_VEHICLE
@@ -44,6 +45,7 @@ export default function App() {
   const [moving, setMoving] = useState(false)
   const [crosshairPreview, setCrosshairPreview] = useState(false)
   const [postalState, setPostalState] = useState('')
+  const [vehControl, setVehControl] = useState(null)
 
   const t = useMemo(() => createT(null), [])
 
@@ -102,7 +104,17 @@ export default function App() {
           baseline.current = settingsRef.current
           setPostalState('')
           setEditMode(false)
+          setVehControl(null)
           setPanelOpen(true)
+          break
+        case 'hud:openVehControl':
+          setVehControl(d.data)
+          break
+        case 'hud:vehControlState':
+          setVehControl((prev) => (prev ? d.data : prev))
+          break
+        case 'hud:closeVehControl':
+          setVehControl(null)
           break
         default:
           break
@@ -122,6 +134,7 @@ export default function App() {
       if (e.key !== 'Escape') return
       if (editMode) cancelDrag()
       else if (panelOpen) closePanel(true)
+      else if (vehControl) closeVehControl()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -147,6 +160,16 @@ export default function App() {
   }
 
   const resetDefaults = () => setSettings(DEFAULT_SETTINGS)
+
+  // ---- Vehicle control panel ----
+  const closeVehControl = () => {
+    setVehControl(null)
+    nui('nexdev_hud:closeVehControl')
+  }
+  const vehAction = async (payload) => {
+    const res = await nui('nexdev_hud:vehAction', payload)
+    if (res && res.state) setVehControl(res.state)
+  }
 
   const markPostal = async () => {
     const res = await nui('nexdev_hud:markNearestPostal')
@@ -269,6 +292,10 @@ export default function App() {
       {panelOpen && crosshairPreview && <Crosshair settings={s} aiming forcePreview />}
 
       {editMode && <DragToolbar t={t} onSave={saveDrag} onCancel={cancelDrag} dimmed={moving} />}
+
+      {vehControl && !panelOpen && !editMode && (
+        <VehicleControl state={vehControl} t={t} onAction={vehAction} onClose={closeVehControl} />
+      )}
 
       {panelOpen && (
         <SettingsPanel

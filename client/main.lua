@@ -145,6 +145,9 @@ end
 local function startVehicleThread()
     if vehicleThread then return end
     vehicleThread = true
+    -- Block the automatic shuffle from passenger to driver seat: switching
+    -- seats is only possible through the vehicle control panel.
+    SetPedConfigFlag(PlayerPedId(), 184, true)
     CreateThread(function()
         while true do
             local ped = PlayerPedId()
@@ -217,8 +220,6 @@ CreateThread(function()
             street = GetStreetNameFromHashKey(streetHash),
             zone = zone ~= 'NULL' and zone or '',
             heading = math.floor(GetEntityHeading(ped) + 0.5) % 360,
-            hour = GetClockHours(),
-            minute = GetClockMinutes(),
         }
         lastLocation = pushIfChanged('hud:location', lastLocation, location)
 

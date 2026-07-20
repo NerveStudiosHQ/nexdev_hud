@@ -31,7 +31,7 @@ local Schema = {
     showStamina = bool(D.showStamina), showVoice = bool(D.showVoice),
 
     showLocation = bool(D.showLocation), showCompass = bool(D.showCompass),
-    showStreet = bool(D.showStreet), showTime = bool(D.showTime),
+    showStreet = bool(D.showStreet),
 
     showVehicle = bool(D.showVehicle), showFuel = bool(D.showFuel),
     showEngine = bool(D.showEngine), showSeatbelt = bool(D.showSeatbelt),

@@ -10,6 +10,9 @@ version '1.0.0'
 ui_page 'web/build/index.html'
 
 shared_scripts {
+    -- ox_lib is OPTIONAL: used for lib.addKeybind when present. Remove this
+    -- line if you don't run ox_lib — keybinds fall back to RegisterKeyMapping.
+    '@ox_lib/init.lua',
     'config.lua',
 }
 

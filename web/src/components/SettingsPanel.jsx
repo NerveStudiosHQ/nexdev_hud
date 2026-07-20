@@ -191,9 +191,6 @@ export default function SettingsPanel({
                     <Row label={t('general.street')}>
                       <Toggle checked={config.showStreet} onChange={(v) => set({ showStreet: v })} />
                     </Row>
-                    <Row label={t('general.time')} hint={t('general.time_hint')}>
-                      <Toggle checked={config.showTime} onChange={(v) => set({ showTime: v })} />
-                    </Row>
                   </Card>
                 </>
               )}
