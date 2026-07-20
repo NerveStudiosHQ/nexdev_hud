@@ -1,0 +1,81 @@
+# nexdev_hud
+
+A fully per-player-customizable FiveM HUD, styled 1:1 after the `nex_watermark`
+design system (Inter, Mantine dark-gray panel, layered dark-gradient cards with
+hairline borders, top sheen and accent glows).
+
+## Features
+
+- **Status rings** — health, armor, hunger, thirst, stress, oxygen (while
+  diving), stamina (while drained) and voice (glows while talking, ring shows
+  the pma-voice proximity step). Rings without data hide automatically.
+- **Vehicle HUD with per-class layouts**
+  - *Cars*: speed, gear, RPM bar, fuel, engine health, pulsing seatbelt warning
+  - *Boats*: knots (or MPH/KM/H), water depth under keel, anchor state, heading
+  - *Helicopters*: altitude ASL & AGL, heading, main-rotor health
+  - *Planes*: altitude ASL & AGL, heading, landing-gear state
+- **Custom crosshair builder** — cross / dot / circle / T-shape, arm length,
+  thickness, center gap, dot, outer circle, outline, color and opacity, shown
+  always or only while aiming. Live preview while the tab is open. Rendered
+  entirely in the NUI (zero game-thread cost); the default reticle is hidden
+  only while a firearm is drawn.
+- **Postals** — nearest postal live in the location bar, `/postal <code>` sets
+  a route (auto-clears on arrival), `/postal` clears, plus one-click
+  "mark nearest postal" in the menu.
+- **Icon & color control** — accent pair drives tiles/glows; a single global
+  icon color, or per-status ring colors.
+- **Per-player settings** — every toggle, unit, color, crosshair parameter and
+  cluster position is saved **server-side per license** and restored on join.
+- **Drag mode** — drag all three HUD clusters anywhere on screen, or fine-tune
+  with percentage sliders (resolution independent).
+
+Open the menu with `/hud` (default key **F7**, rebindable in GTA keybinds).
+
+## Installation
+
+1. Drop the resource in your resources folder as `nexdev_hud`.
+2. `ensure nexdev_hud` (the NUI is pre-built in `web/build`).
+3. **Postals**: `data/postals.json` ships with placeholder sample points only.
+   Replace it with a full postal file (any nearest-postal style resource);
+   both `{ "code": "...", "x": ..., "y": ... }` and `{ "postal": ... }` key
+   styles are accepted.
+
+### Framework
+
+`Config.Framework = 'auto'` detects `qbx_core`, `qb-core` or `es_extended` for
+hunger/thirst/stress. Standalone servers can push values themselves:
+
+```lua
+TriggerEvent('nexdev_hud:client:setNeed', 'hunger', 74)
+exports.nexdev_hud:setSeatbelt(true) -- or TriggerEvent('nexdev_hud:client:setSeatbelt', true)
+```
+
+`seatbelt:client:ToggleSeatbelt` (qb-smallresources) is also handled.
+
+## Performance
+
+- Status loop **250 ms**, vehicle loop **150 ms** (only while in a vehicle),
+  location/postal loop **1000 ms** — all intervals configurable in `config.lua`.
+- Every NUI push is change-detected; an idle player generates **zero** messages.
+- The only per-frame thread hides the default reticle, and it runs **only**
+  while the custom crosshair is enabled *and* a firearm is drawn.
+
+## Security model
+
+- The only client→server events are `requestSettings` and `saveSettings`.
+- `saveSettings` is rate-limited (1 per 2 s) and validated field-by-field
+  against a strict schema (`server/main.lua`): unknown keys dropped, types
+  enforced, numbers clamped, colors must match `#rrggbb`, enums allowlisted.
+- The server persists and **echoes back only the sanitized copy** — the client
+  renders what the server confirms, never its own raw edit.
+- Saved settings are re-sanitized on load, so schema changes migrate old saves.
+- Postal routing is purely client-side (no server trust involved).
+
+## Rebuilding the UI
+
+```bash
+cd web
+npm install
+npm run build   # outputs to web/build (referenced by fxmanifest)
+npm run dev     # browser preview with mock HUD data
+```
