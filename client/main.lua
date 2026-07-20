@@ -91,6 +91,14 @@ CreateThread(function()
         local stamina = math.floor(100 - GetPlayerSprintStaminaRemaining(playerId))
         if stamina < 0 then stamina = 0 elseif stamina > 100 then stamina = 100 end
 
+        -- MumbleIsPlayerTalking is the only native that reliably reflects the
+        -- LOCAL player's mic on mumble voice (pma-voice). It returns 1/0 in
+        -- Lua, not a boolean; NetworkIsPlayerTalking stays as the fallback for
+        -- non-mumble setups.
+        local mumbleTalking = MumbleIsPlayerTalking(playerId)
+        local talking = mumbleTalking == 1 or mumbleTalking == true
+            or NetworkIsPlayerTalking(playerId)
+
         local status = {
             health = math.floor((health / maxHealth) * 100 + 0.5),
             armor = GetPedArmour(ped),
@@ -100,7 +108,7 @@ CreateThread(function()
             oxygen = oxygen,
             underwater = IsPedSwimmingUnderWater(ped),
             stamina = stamina,
-            talking = NetworkIsPlayerTalking(playerId),
+            talking = talking,
             voiceMode = Bridge.GetVoiceMode(),
         }
         lastStatus = pushIfChanged('hud:status', lastStatus, status)
