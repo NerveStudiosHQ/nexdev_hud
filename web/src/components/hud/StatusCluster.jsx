@@ -1,5 +1,5 @@
 import { Icon } from '../controls.jsx'
-import { cardBackground, cardShadow, statColor } from './common.jsx'
+import { flatSurface, flatShadow, statColor } from './common.jsx'
 
 const RING_SIZE = 46
 const RING_STROKE = 3.5
@@ -7,34 +7,25 @@ const R = (RING_SIZE - RING_STROKE) / 2
 const CIRC = 2 * Math.PI * R
 
 /**
- * One status ring: dark circular tile (same gradient/border/sheen family as
- * the cards) with an SVG progress arc and a centered icon.
+ * One status ring: flat dark circular tile (SellHud surface language) with an
+ * SVG progress arc and a centered icon. `iconColorOverride` lets a ring light
+ * its icon up independently (used by the voice ring while transmitting).
  */
-function StatusRing({ settings, icon, value, color, pulse, glow }) {
+function StatusRing({ settings, icon, value, color, pulse, glow, iconColorOverride }) {
   const pct = Math.max(0, Math.min(100, value))
   const offset = CIRC - (pct / 100) * CIRC
   return (
     <div
-      className={`relative flex items-center justify-center flex-shrink-0 rounded-full border border-white/[0.08] ${
+      className={`relative flex items-center justify-center flex-shrink-0 rounded-full border border-[#2c2e33] ${
         pulse ? 'nex-pulse' : ''
       }`}
       style={{
         width: RING_SIZE,
         height: RING_SIZE,
-        background: cardBackground,
-        boxShadow: glow
-          ? `${cardShadow(settings.accent)}, 0 0 14px ${color}90`
-          : cardShadow(settings.accent),
+        background: flatSurface,
+        boxShadow: glow ? `${flatShadow}, 0 0 14px ${color}90` : flatShadow,
       }}
     >
-      {/* Sheen */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-full"
-        style={{
-          background: 'linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 50%)',
-        }}
-      />
       <svg
         width={RING_SIZE}
         height={RING_SIZE}
@@ -66,7 +57,7 @@ function StatusRing({ settings, icon, value, color, pulse, glow }) {
         name={icon}
         className="relative w-[17px] h-[17px]"
         strokeWidth={2}
-        style={{ color: settings.iconColor }}
+        style={{ color: iconColorOverride || settings.iconColor }}
       />
     </div>
   )
@@ -104,15 +95,19 @@ export default function StatusCluster({ settings: s, status }) {
     rings.push({ key: 'stamina', icon: 'bolt', value: status.stamina, color: statColor(s, 'Stamina') })
   }
   if (s.showVoice) {
-    // Ring shows the pma-voice proximity step (1/3, 2/3, 3/3); it glows while
-    // transmitting. Without pma-voice the ring is full and only the glow moves.
+    // Ring shows the pma-voice proximity step (1/3, 2/3, 3/3). While
+    // transmitting, the whole ring — arc, icon and glow — switches to the
+    // dedicated "talking" color so it always reads at a glance, even when the
+    // global icon color override is on.
     const mode = status.voiceMode > 0 ? status.voiceMode : 3
+    const talking = status.talking
     rings.push({
       key: 'voice',
       icon: 'mic',
       value: (Math.min(3, mode) / 3) * 100,
-      color: statColor(s, 'Voice'),
-      glow: status.talking,
+      color: talking ? s.colorVoiceActive : statColor(s, 'Voice'),
+      iconColorOverride: talking ? s.colorVoiceActive : undefined,
+      glow: talking,
     })
   }
 

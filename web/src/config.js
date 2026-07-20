@@ -14,21 +14,18 @@ export const DEFAULT_SETTINGS = {
   showHealth: true, showArmor: true, showHunger: true, showThirst: true,
   showStress: true, showOxygen: true, showStamina: true, showVoice: true,
 
-  showLocation: true, showCompass: true, showStreet: true,
-  showPostal: true, showTime: true,
+  showLocation: true, showCompass: true, showStreet: true, showTime: true,
 
   showVehicle: true, showFuel: true, showEngine: true, showSeatbelt: true,
   speedUnit: 'mph',
   boatSpeedUnit: 'knots',
   altitudeUnit: 'ft',
 
-  accent: '#7c3aed',
-  accent2: '#22d3ee',
   useGlobalIconColor: false,
   iconColor: '#ffffff',
   colorHealth: '#f43f5e', colorArmor: '#38bdf8', colorHunger: '#f59e0b',
   colorThirst: '#22d3ee', colorStress: '#a78bfa', colorOxygen: '#60a5fa',
-  colorStamina: '#34d399', colorVoice: '#e2e8f0',
+  colorStamina: '#34d399', colorVoice: '#e2e8f0', colorVoiceActive: '#22c55e',
 
   chEnabled: false,
   chMode: 'aiming',
@@ -76,10 +73,8 @@ export function clampSettings(s) {
   out.speedUnit = oneOf(s.speedUnit, ['mph', 'kmh'], d.speedUnit)
   out.boatSpeedUnit = oneOf(s.boatSpeedUnit, ['knots', 'mph', 'kmh'], d.boatSpeedUnit)
   out.altitudeUnit = oneOf(s.altitudeUnit, ['ft', 'm'], d.altitudeUnit)
-  out.accent = hex(s.accent, d.accent)
-  out.accent2 = hex(s.accent2, d.accent2)
   out.iconColor = hex(s.iconColor, d.iconColor)
-  for (const k of ['Health', 'Armor', 'Hunger', 'Thirst', 'Stress', 'Oxygen', 'Stamina', 'Voice']) {
+  for (const k of ['Health', 'Armor', 'Hunger', 'Thirst', 'Stress', 'Oxygen', 'Stamina', 'Voice', 'VoiceActive']) {
     out[`color${k}`] = hex(s[`color${k}`], d[`color${k}`])
   }
   out.chMode = oneOf(s.chMode, ['aiming', 'always'], d.chMode)

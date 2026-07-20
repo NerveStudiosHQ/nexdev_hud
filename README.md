@@ -1,14 +1,15 @@
 # nexdev_hud
 
-A fully per-player-customizable FiveM HUD, styled 1:1 after the `nex_watermark`
-design system (Inter, Mantine dark-gray panel, layered dark-gradient cards with
-hairline borders, top sheen and accent glows).
+A fully per-player-customizable FiveM HUD in the nex design system: Inter,
+Mantine dark-gray settings panel, and flat dark overlay cards (#1a1b1e surface,
+#2c2e33 hairline borders, neutral shadows — no gradients).
 
 ## Features
 
 - **Status rings** — health, armor, hunger, thirst, stress, oxygen (while
-  diving), stamina (while drained) and voice (glows while talking, ring shows
-  the pma-voice proximity step). Rings without data hide automatically.
+  diving), stamina (while drained) and voice (switches to its own "talking"
+  color while transmitting, ring shows the pma-voice proximity step). Rings
+  without data hide automatically.
 - **Vehicle HUD with per-class layouts**
   - *Cars*: speed, gear, RPM bar, fuel, engine health, pulsing seatbelt warning
   - *Boats*: knots (or MPH/KM/H), water depth under keel, anchor state, heading
@@ -19,11 +20,10 @@ hairline borders, top sheen and accent glows).
   always or only while aiming. Live preview while the tab is open. Rendered
   entirely in the NUI (zero game-thread cost); the default reticle is hidden
   only while a firearm is drawn.
-- **Postals** — nearest postal live in the location bar, `/postal <code>` sets
-  a route (auto-clears on arrival), `/postal` clears, plus one-click
-  "mark nearest postal" in the menu.
-- **Icon & color control** — accent pair drives tiles/glows; a single global
-  icon color, or per-status ring colors.
+- **Postals** — `/postal <code>` sets a route (auto-clears on arrival),
+  `/postal` clears, plus one-click "mark nearest postal" in the menu.
+- **Icon & color control** — a single global icon color, or per-status ring
+  colors, including a dedicated "talking" color for the mic ring.
 - **Per-player settings** — every toggle, unit, color, crosshair parameter and
   cluster position is saved **server-side per license** and restored on join.
 - **Drag mode** — drag all three HUD clusters anywhere on screen, or fine-tune

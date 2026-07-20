@@ -36,6 +36,7 @@ export const UI_DEFAULTS = {
     stamina: 'Stamina',
     stamina_hint: 'Only shows while drained',
     voice: 'Voice',
+    voice_active: 'Voice (talking)',
   },
   vehicle: {
     enabled: 'Vehicle HUD',
@@ -74,17 +75,12 @@ export const UI_DEFAULTS = {
     preview: 'Live preview in the center of the screen while this tab is open.',
   },
   colors: {
-    accent: 'Accent',
-    accent_hint: 'Drives tiles, glows and highlights',
-    accent2: 'Second accent',
     global: 'Single color for all icons',
     global_hint: 'Overrides the per-status colors below',
     icon_color: 'Icon color',
     per_status: 'Per-status colors',
   },
   postal: {
-    show: 'Show nearest postal',
-    show_hint: 'Live postal code in the location bar',
     mark: 'Mark nearest postal',
     mark_hint: 'Sets a route to the closest postal',
     mark_btn: 'Set route',

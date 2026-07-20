@@ -42,8 +42,7 @@ Config.DefaultSettings = {
     showStress = true, showOxygen = true, showStamina = true, showVoice = true,
 
     -- location cluster
-    showLocation = true, showCompass = true, showStreet = true,
-    showPostal = true, showTime = true,
+    showLocation = true, showCompass = true, showStreet = true, showTime = true,
 
     -- vehicle cluster
     showVehicle = true, showFuel = true, showEngine = true, showSeatbelt = true,
@@ -52,13 +51,12 @@ Config.DefaultSettings = {
     altitudeUnit = 'ft',     -- ft | m
 
     -- colors
-    accent = '#7c3aed',
-    accent2 = '#22d3ee',
     useGlobalIconColor = false,
     iconColor = '#ffffff',
     colorHealth = '#f43f5e', colorArmor = '#38bdf8', colorHunger = '#f59e0b',
     colorThirst = '#22d3ee', colorStress = '#a78bfa', colorOxygen = '#60a5fa',
     colorStamina = '#34d399', colorVoice = '#e2e8f0',
+    colorVoiceActive = '#22c55e', -- mic ring/icon while transmitting
 
     -- crosshair
     chEnabled = false,

@@ -1,5 +1,5 @@
 import { Icon } from '../controls.jsx'
-import { HudCard, accentGradient } from './common.jsx'
+import { HudCard, IconTile } from './common.jsx'
 import { SPEED, ALTITUDE, cardinal } from '../../config.js'
 
 const KIND_ICON = { car: 'car', boat: 'anchor', heli: 'heli', plane: 'plane' }
@@ -11,14 +11,14 @@ function MiniStat({ settings, icon, label, value, warn, pulse }) {
       <Icon
         name={icon}
         className="w-[14px] h-[14px] flex-shrink-0"
-        strokeWidth={2}
-        style={{ color: warn ? '#f43f5e' : settings.iconColor }}
+        strokeWidth={1.75}
+        style={{ color: warn ? '#f87171' : settings.iconColor }}
       />
       <div className="flex flex-col leading-none">
-        <span className={`text-[12px] font-semibold tabular-nums ${warn ? 'text-[#f43f5e]' : 'text-white'}`}>
+        <span className={`text-[12px] font-semibold tabular-nums ${warn ? 'text-red-400' : 'text-white'}`}>
           {value}
         </span>
-        <span className="mt-[2px] text-[9px] font-medium uppercase tracking-[0.08em] text-white/40">
+        <span className="mt-[2px] text-[9px] font-medium uppercase tracking-[0.08em] text-[#909296]">
           {label}
         </span>
       </div>
@@ -27,7 +27,7 @@ function MiniStat({ settings, icon, label, value, warn, pulse }) {
 }
 
 function Divider() {
-  return <div className="h-6 w-px bg-white/[0.08]" />
+  return <div className="h-6 w-px bg-[#2c2e33]" />
 }
 
 export default function VehicleCluster({ settings: s, vehicle: v }) {
@@ -36,7 +36,6 @@ export default function VehicleCluster({ settings: s, vehicle: v }) {
   const unit = SPEED[unitKey] || SPEED.mph
   const speed = Math.round((v.speed || 0) * unit.factor)
   const alt = ALTITUDE[s.altitudeUnit] || ALTITUDE.ft
-  const grad = accentGradient(s)
 
   const air = kind === 'heli' || kind === 'plane'
 
@@ -77,45 +76,40 @@ export default function VehicleCluster({ settings: s, vehicle: v }) {
   return (
     <HudCard settings={s} className="px-4 py-3">
       <div className="flex items-center gap-4">
-        {/* Kind tile — the watermark monogram tile, reused for the vehicle icon */}
-        <div
-          className="flex h-10 w-10 flex-shrink-0 items-center justify-center"
-          style={{
-            borderRadius: `${Math.min(12, 4 + s.rounded * 0.4)}px`,
-            background: grad,
-            boxShadow: `inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -8px 14px rgba(0,0,0,0.22), 0 4px 14px ${s.accent}45`,
-          }}
-        >
-          <Icon name={KIND_ICON[kind]} className="w-5 h-5 text-white" strokeWidth={2} />
-        </div>
+        <IconTile settings={s}>
+          <Icon
+            name={KIND_ICON[kind]}
+            className="w-5 h-5"
+            strokeWidth={1.75}
+            style={{ color: s.iconColor }}
+          />
+        </IconTile>
 
         {/* Speed block */}
         <div className="flex items-end gap-1.5 leading-none">
           <span className="text-[30px] font-bold tabular-nums tracking-tight text-white">
             {speed}
           </span>
-          <span className="mb-[3px] text-[10px] font-semibold uppercase tracking-[0.1em] text-white/45">
+          <span className="mb-[3px] text-[10px] font-semibold uppercase tracking-[0.1em] text-[#909296]">
             {unit.label}
           </span>
         </div>
 
         {/* Gear chip (ground vehicles only) */}
         {kind === 'car' && (
-          <div className="flex h-7 min-w-[28px] items-center justify-center rounded-[8px] border border-white/[0.08] bg-white/[0.05] px-2 text-[13px] font-bold tabular-nums text-white/85">
+          <div className="flex h-7 min-w-[28px] items-center justify-center rounded-[6px] bg-[#25262b] px-2 text-[13px] font-bold tabular-nums text-[#c1c2c5]">
             {v.gear === 0 ? 'R' : v.gear ?? 1}
           </div>
         )}
       </div>
 
-      {/* RPM bar — thin accent gradient line, cars & boats */}
+      {/* RPM bar — flat white fill, cars & boats */}
       {!air && (
-        <div className="mt-2.5 h-[4px] w-full overflow-hidden rounded-full bg-white/[0.10]">
+        <div className="mt-2.5 h-[4px] w-full overflow-hidden rounded-full bg-[#2c2e33]">
           <div
-            className="h-full rounded-full"
+            className="h-full rounded-full bg-white/[0.85]"
             style={{
               width: `${Math.round((v.rpm ?? 0) * 100)}%`,
-              background: grad,
-              boxShadow: `0 0 8px ${s.accent}80`,
               transition: 'width 0.15s linear',
             }}
           />
@@ -124,7 +118,7 @@ export default function VehicleCluster({ settings: s, vehicle: v }) {
 
       {/* Mini stats strip */}
       {mini.length > 0 && (
-        <div className="mt-2.5 flex items-center gap-3 border-t border-white/[0.07] pt-2.5">
+        <div className="mt-2.5 flex items-center gap-3 border-t border-[#2c2e33] pt-2.5">
           {mini.map((m, i) => (
             <div key={m.label + i} className="flex items-center gap-3">
               {i > 0 && <Divider />}

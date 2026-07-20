@@ -209,12 +209,14 @@ CreateThread(function()
         local zone = GetLabelText(GetNameOfZone(coords.x, coords.y, coords.z))
 
         Postal.CheckArrival(coords)
+        -- Nearest postal is still tracked for routing (/postal, menu button)
+        -- even though it is no longer displayed on the HUD.
+        Postal.UpdateNearest(coords)
 
         local location = {
             street = GetStreetNameFromHashKey(streetHash),
             zone = zone ~= 'NULL' and zone or '',
             heading = math.floor(GetEntityHeading(ped) + 0.5) % 360,
-            postal = Postal.UpdateNearest(coords) or '',
             hour = GetClockHours(),
             minute = GetClockMinutes(),
         }

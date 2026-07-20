@@ -31,8 +31,7 @@ local Schema = {
     showStamina = bool(D.showStamina), showVoice = bool(D.showVoice),
 
     showLocation = bool(D.showLocation), showCompass = bool(D.showCompass),
-    showStreet = bool(D.showStreet), showPostal = bool(D.showPostal),
-    showTime = bool(D.showTime),
+    showStreet = bool(D.showStreet), showTime = bool(D.showTime),
 
     showVehicle = bool(D.showVehicle), showFuel = bool(D.showFuel),
     showEngine = bool(D.showEngine), showSeatbelt = bool(D.showSeatbelt),
@@ -40,14 +39,13 @@ local Schema = {
     boatSpeedUnit = enum(D.boatSpeedUnit, { 'knots', 'mph', 'kmh' }),
     altitudeUnit = enum(D.altitudeUnit, { 'ft', 'm' }),
 
-    accent = color(D.accent),
-    accent2 = color(D.accent2),
     useGlobalIconColor = bool(D.useGlobalIconColor),
     iconColor = color(D.iconColor),
     colorHealth = color(D.colorHealth), colorArmor = color(D.colorArmor),
     colorHunger = color(D.colorHunger), colorThirst = color(D.colorThirst),
     colorStress = color(D.colorStress), colorOxygen = color(D.colorOxygen),
     colorStamina = color(D.colorStamina), colorVoice = color(D.colorVoice),
+    colorVoiceActive = color(D.colorVoiceActive),
 
     chEnabled = bool(D.chEnabled),
     chMode = enum(D.chMode, { 'aiming', 'always' }),

@@ -1,41 +1,35 @@
-// Shared HUD building blocks. Every element uses the exact card treatment
-// from nex_watermark: layered dark gradient, hairline white border, top sheen,
-// deep shadow with a soft accent glow. No backdrop-filter — FiveM CEF renders
-// it as an opaque black box.
+// Shared HUD building blocks. Cards follow the flat panel language used by
+// the nex in-game overlays (SellHud): #1a1b1e surface, #2c2e33 hairline
+// border, deep neutral shadow — no gradients, sheens or accent glows.
+// No backdrop-filter — FiveM CEF renders it as an opaque black box.
 
-export const cardBackground =
-  'linear-gradient(160deg, rgba(22,22,27,0.94) 0%, rgba(10,10,12,0.96) 60%, rgba(14,14,17,0.94) 100%)'
+export const flatSurface = 'rgba(26,27,30,0.95)'
+export const flatShadow = '0 8px 30px rgba(0,0,0,0.5)'
 
-export function cardShadow(accent) {
-  return `0 12px 40px rgba(0,0,0,0.55), 0 4px 24px ${accent}30, inset 0 1px 0 rgba(255,255,255,0.06)`
-}
-
-export function accentGradient(s) {
-  return `linear-gradient(135deg, ${s.accent} 0%, ${s.accent2} 100%)`
-}
-
-/** The nex dark card with sheen. */
+/** Flat nex overlay card (SellHud style). */
 export function HudCard({ settings, className = '', style = {}, children, radius }) {
   return (
     <div
-      className={`relative overflow-hidden border border-white/[0.08] text-white ${className}`}
+      className={`relative border border-[#2c2e33] text-white shadow-[0_8px_30px_rgba(0,0,0,0.5)] ${className}`}
       style={{
         borderRadius: `${radius ?? settings.rounded}px`,
-        background: cardBackground,
-        boxShadow: cardShadow(settings.accent),
+        background: flatSurface,
         ...style,
       }}
     >
-      {/* Soft sheen across the top of the card */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: 'linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 45%)',
-          borderRadius: 'inherit',
-        }}
-      />
-      <div className="relative">{children}</div>
+      {children}
+    </div>
+  )
+}
+
+/** Flat neutral icon tile (replaces the old accent-gradient tile). */
+export function IconTile({ settings, className = '', children }) {
+  return (
+    <div
+      className={`flex h-10 w-10 flex-shrink-0 items-center justify-center border border-[#373a40] bg-[#25262b] ${className}`}
+      style={{ borderRadius: `${Math.min(10, 4 + settings.rounded * 0.4)}px` }}
+    >
+      {children}
     </div>
   )
 }

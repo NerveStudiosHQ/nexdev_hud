@@ -58,6 +58,7 @@ const COLOR_ROWS = [
   { key: 'colorOxygen', label: 'oxygen' },
   { key: 'colorStamina', label: 'stamina' },
   { key: 'colorVoice', label: 'voice' },
+  { key: 'colorVoiceActive', label: 'voice_active' },
 ]
 
 export default function SettingsPanel({
@@ -348,14 +349,6 @@ export default function SettingsPanel({
               {shownTab === 'colors' && (
                 <>
                   <Card>
-                    <Row label={t('colors.accent')} hint={t('colors.accent_hint')}>
-                      <ColorField value={config.accent} onChange={(v) => set({ accent: v })} />
-                    </Row>
-                    <Row label={t('colors.accent2')}>
-                      <ColorField value={config.accent2} onChange={(v) => set({ accent2: v })} />
-                    </Row>
-                  </Card>
-                  <Card>
                     <Row label={t('colors.icon_color')}>
                       <ColorField value={config.iconColor} onChange={(v) => set({ iconColor: v })} />
                     </Row>
@@ -381,9 +374,6 @@ export default function SettingsPanel({
               {shownTab === 'postal' && (
                 <>
                   <Card>
-                    <Row label={t('postal.show')} hint={t('postal.show_hint')}>
-                      <Toggle checked={config.showPostal} onChange={(v) => set({ showPostal: v })} />
-                    </Row>
                     <Row label={t('postal.mark')} hint={t('postal.mark_hint')}>
                       <OutlineButton small onClick={onMarkPostal}>
                         <Icon name="pin" className="w-3.5 h-3.5" strokeWidth={1.75} />

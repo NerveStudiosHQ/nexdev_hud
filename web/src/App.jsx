@@ -15,7 +15,7 @@ const EMPTY_STATUS = {
   oxygen: 100, underwater: false, stamina: 100, talking: false, voiceMode: 0,
 }
 const EMPTY_VEHICLE = { inVehicle: false }
-const EMPTY_LOCATION = { street: '', zone: '', heading: 0, postal: '', hour: 12, minute: 0 }
+const EMPTY_LOCATION = { street: '', zone: '', heading: 0, hour: 12, minute: 0 }
 
 // Browser preview data so `npm run dev` shows the full HUD.
 const MOCK_STATUS = {
@@ -27,7 +27,7 @@ const MOCK_VEHICLE = {
   fuel: 64, engine: 92, seatbelt: false, heading: 224,
 }
 const MOCK_LOCATION = {
-  street: 'Vespucci Blvd', zone: 'Little Seoul', heading: 224, postal: '727', hour: 21, minute: 42,
+  street: 'Vespucci Blvd', zone: 'Little Seoul', heading: 224, hour: 21, minute: 42,
 }
 // Sample vehicle shown while repositioning clusters outside a vehicle.
 const DRAG_SAMPLE_VEHICLE = MOCK_VEHICLE
